@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SmartSupport — Catálogo de Servicios</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <meta name="description" content="SmartSupport: Soluciones inteligentes, resultados reales. Soporte técnico, automatización de procesos e impresoras para tu empresa." />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Open Graph (para compartir por WhatsApp) -->
+  <meta property="og:title" content="SmartSupport — Catálogo de Servicios" />
+  <meta property="og:description" content="Tecnología. Automatización. Crecimiento. Tu éxito, nuestro soporte." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.smartsupport.com.mx/servicios" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black-card: #151617;
+      --black-elevated: #1F2226;
+      --navy-deep: #182E4F;
+      --navy: #244370;
+      --blue-logo: #7A97C4;
+      --blue-accent: #3B67A6;
+      --blue-bright: #5B82BD;
+      --blue-soft: #EEF3FA;
+      --blue-border: #D2DFEF;
+      --surface: #F7F9FC;
+      --white: #FFFFFF;
+      --text-main: #151617;
+      --text-muted: #4B5563;
+      --text-light: #9CA3AF;
+      --border: #E5E9F0;
+      --whatsapp: #16A34A;
+      --whatsapp-dark: #15803D;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --shadow-card: 0 8px 28px rgba(21, 22, 23, 0.05);
+      --shadow-float: 0 -6px 24px rgba(21, 22, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 88px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url('./emblem-bg.png') no-repeat center 58%;
+      background-size: min(76vw, 520px);
+      opacity: 0.055;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, nav, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* ============ HERO (Fondo blanco limpio con azul oscuro y acento) ============ */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(122, 151, 196, 0.14), transparent 45%),
+        rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      padding: 26px 0 38px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      top: 50%;
+      transform: translateY(-48%);
+      width: clamp(210px, 34vw, 340px);
+      height: clamp(210px, 34vw, 340px);
+      background: url('./emblem-bg.png') no-repeat center / contain;
+      opacity: 0.075;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatEmblem 9s ease-in-out infinite;
+    }
+
+    /* ============ PROGRESS BAR + VISUAL EFFECTS ============ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-deep), var(--blue-accent), var(--blue-logo));
+      z-index: 60;
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatEmblem {
+      0%, 100% {
+        transform: translateY(-48%) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-53%) rotate(1.8deg);
+      }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(59, 103, 166, 0.55);
+      }
+      60% {
+        transform: scale(1.12);
+        box-shadow: 0 0 0 7px rgba(59, 103, 166, 0);
+      }
+    }
+
+    /* ============ SPLASH SCREEN ============ */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(122, 151, 196, 0.14), transparent 55%),
+        var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      animation: splashOverlayFade 2.6s cubic-bezier(0.4, 0, 0.2, 1);
+      animation-fill-mode: forwards;
+    }
+
+    .splash-logo {
+      width: min(74vw, 330px);
+      height: auto;
+      display: block;
+      animation: splashLogoReveal 2.6s cubic-bezier(0.22, 1, 0.36, 1);
+      animation-fill-mode: forwards;
+    }
+
+    .splash-line {
+      width: 120px;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .splash-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--black-card), var(--blue-accent), var(--blue-logo));
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: splashLineGrow 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+
+    .splash-slogan {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.25s forwards;
+    }
+
+    @keyframes splashOverlayFade {
+      0%, 74% {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      99% {
+        opacity: 0;
+        visibility: visible;
+        pointer-events: none;
+      }
+      100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    @keyframes splashLogoReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.94);
+      }
+      22% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      76% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-6px) scale(1.03);
+      }
+    }
+
+    @keyframes splashLineGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    .hero-inner > * {
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-inner > *:nth-child(1) { animation-delay: 2.05s; }
+    .hero-inner > *:nth-child(2) { animation-delay: 2.13s; }
+    .hero-inner > *:nth-child(3) { animation-delay: 2.21s; }
+    .hero-inner > *:nth-child(4) { animation-delay: 2.29s; }
+    .hero-inner > *:nth-child(5) { animation-delay: 2.37s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translate(-50%, 16px);
+      background: var(--black-card);
+      color: var(--white);
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(21, 22, 23, 0.28);
+      border: 1px solid rgba(122, 151, 196, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (min-width: 960px) {
+      .toast {
+        bottom: 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-inner > *,
+      .reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+      .hero::after,
+      .badge-dot,
+      .motto-banner::after {
+        animation: none !important;
+      }
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--black-card) 0%, var(--navy-deep) 45%, var(--blue-logo) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-logo {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    .badge-qr {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-accent);
+      animation: pulseDot 2.2s ease-out infinite;
+    }
+
+    .hero-tagline {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 6.2vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+      max-width: 18ch;
+    }
+
+    .hero h1 .highlight {
+      color: var(--blue-accent);
+    }
+
+    .hero-slogan {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-actions .btn {
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      border-radius: 10px;
+      gap: 7px;
+    }
+
+    .hero-actions .btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 13px 20px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-whatsapp::after,
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 38%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .btn-whatsapp:hover::after,
+    .btn-primary:hover::after {
+      animation: shimmerSweep 0.75s ease forwards;
+    }
+
+    .btn-primary {
+      background: var(--navy-deep);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(24, 46, 79, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-accent);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-ghost-dark {
+      background: var(--white);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-ghost-dark:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+
+    .btn-outline-navy {
+      background: var(--white);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--blue-border);
+    }
+
+    .btn-outline-navy:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
+    }
+
+    /* ============ NAV PILLS STICKY ============ */
+    .quick-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quick-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+
+    .quick-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover,
+    .pill.active {
+      background: var(--navy-deep);
+      border-color: var(--navy-deep);
+      color: var(--white);
+    }
+
+    /* ============ SECTION HEADER ============ */
+    .section {
+      padding: 34px 0 12px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--blue-accent);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 4.5vw, 1.9rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ============ SERVICE CARDS ============ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy-deep), var(--blue-accent));
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue-logo);
+      box-shadow: 0 18px 38px rgba(24, 46, 79, 0.12);
+    }
+
+    .service-card:hover .service-icon {
+      transform: scale(1.08) rotate(-3deg);
+      background: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+    }
+
+    .service-icon {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .service-cta svg {
+      transition: transform 0.2s ease;
+    }
+
+    .service-cta:hover svg {
+      transform: translateX(4px);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      border: 1px solid var(--blue-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 2px;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .service-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+    }
+
+    .check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue-accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .service-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--navy-deep);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .service-cta:hover {
+      background: var(--blue-soft);
+      border-color: var(--blue-accent);
+      color: var(--blue-accent);
+    }
+
+    /* ============ BANNER MOTTO ============ */
+    .motto-banner {
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, #11356B 100%);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .motto-banner::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 150px;
+      height: 150px;
+      background: url('./emblem-white.png') no-repeat center / contain;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: floatEmblem 10s ease-in-out infinite reverse;
+    }
+
+    .motto-pillars {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93C5FD;
+    }
+
+    .motto-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.15rem, 4vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    /* ============ CONTACT / TEAM CARDS ============ */
+    .contact-section {
+      padding: 28px 0 42px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue-logo);
+      box-shadow: 0 16px 34px rgba(24, 46, 79, 0.11);
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--black-card), var(--navy));
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 2px solid var(--blue-logo);
+    }
+
+    .avatar-print {
+      background: linear-gradient(135deg, var(--navy-deep), var(--blue-accent));
+    }
+
+    .contact-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      line-height: 1.2;
+    }
+
+    .contact-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .contact-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .contact-details {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      background: var(--surface);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .detail-row.is-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .detail-row svg {
+      color: var(--blue-accent);
+      flex-shrink: 0;
+    }
+
+    .contact-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .contact-buttons-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* ============ FOOTER (Reverso negro) ============ */
+    .footer {
+      background: var(--black-card);
+      color: var(--text-light);
+      padding: 28px 0 34px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+
+    .footer strong {
+      color: var(--white);
+    }
+
+    .footer a {
+      color: #60A5FA;
+      font-weight: 600;
+    }
+
+    .footer-sub {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: #64748B;
+    }
+
+    /* ============ STICKY MOBILE CTA BAR ============ */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(11, 31, 64, 0.08);
+    }
+
+    .mobile-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* ============ SMALL PHONES (< 480px) ============ */
+    @media (max-width: 479px) {
+      .brand-logo {
+        height: 46px;
+      }
+
+      .hero-actions {
+        gap: 7px;
+      }
+
+      .hero-actions .btn {
+        padding: 8px 11px;
+        font-size: 0.79rem;
+      }
+
+      .motto-banner::after {
+        width: 110px;
+        height: 110px;
+        opacity: 0.12;
+      }
+    }
+
+    /* ============ TABLET (640px - 959px) ============ */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .brand-logo {
+        height: 60px;
+      }
+
+      .hero {
+        padding: 32px 0 46px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .services-grid .service-card:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    /* ============ TABLET HORIZONTAL & DESKTOP (960px+) ============ */
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .brand-logo {
+        height: 68px;
+      }
+
+      .hero {
+        padding: 36px 0 56px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .services-grid .service-card:last-child {
+        grid-column: auto;
+      }
+
+      .service-card {
+        padding: 26px 22px;
+      }
+
+      .team-grid {
+        gap: 22px;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PANTALLA DE BIENVENIDA (SPLASH SCREEN) -->
+  <div class="splash-screen" aria-hidden="true">
+    <img src="./logo.png" alt="SmartSupport" class="splash-logo" width="720" height="290" />
+    <div class="splash-line"></div>
+    <div class="splash-slogan">Soluciones inteligentes, resultados reales</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="topbar">
+        <a href="#inicio" class="brand" aria-label="SmartSupport">
+          <img src="./logo.png" alt="SmartSupport" class="brand-logo" width="720" height="290" />
+        </a>
+
+        <span class="badge-qr">
+          <span class="badge-dot"></span>
+          Catálogo de Servicios
+        </span>
+      </div>
+
+      <p class="hero-tagline">Tecnología · Automatización · Crecimiento</p>
+      <h1>Soluciones inteligentes, <span class="highlight">resultados reales</span></h1>
+      <p class="hero-slogan">
+        Soporte técnico confiable, automatización a la medida y mantenimiento de impresoras para mantener tu operación funcionando sin frenos.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-whatsapp" href="https://wa.me/525546355177?text=Hola%20Will%2C%20escane%C3%A9%20tu%20tarjeta%20de%20SmartSupport%20y%20me%20interesa%20cotizar%20un%20servicio." target="_blank" rel="noopener noreferrer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Escribir por WhatsApp
+        </a>
+
+        <a class="btn btn-ghost-dark" href="mailto:wbecerril@smartsupport.com.mx?subject=Consulta%20de%20servicios%20SmartSupport">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          Enviar correo
+        </a>
+
+        <button class="btn btn-ghost-dark" type="button" id="btnSaveContact">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" x2="19" y1="8" y2="14"/>
+            <line x1="22" x2="16" y1="11" y2="11"/>
+          </svg>
+          Guardar contacto
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN RÁPIDA -->
+  <nav class="quick-nav-wrap" aria-label="Categorías de servicios">
+    <div class="container">
+      <div class="quick-nav">
+        <a class="pill active" href="#soporte-tecnico">1. Soporte técnico</a>
+        <a class="pill" href="#automatizacion">2. Automatización</a>
+        <a class="pill" href="#impresoras">3. Impresoras</a>
+        <a class="pill" href="#contacto">Contacto directo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SERVICIOS -->
+  <main id="inicio">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Nuestros servicios</span>
+          <h2>¿Cómo podemos ayudarte hoy?</h2>
+          <p>Atención profesional remota y en sitio, adaptada a las necesidades reales de tu negocio.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <!-- 1. SOPORTE TÉCNICO -->
+          <article class="service-card reveal" id="soporte-tecnico">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2"/>
+                  <line x1="8" x2="16" y1="21" y2="21"/>
+                  <line x1="12" x2="12" y1="17" y2="21"/>
+                  <path d="m9 10 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="service-num">Servicio 01</div>
+                <h3>Soporte técnico</h3>
+              </div>
+            </div>
+
+            <ul class="service-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Soporte a equipos de cómputo: diagnóstico, reparación y mantenimiento preventivo y correctivo.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Instalación y configuración de equipos, programas y dispositivos.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Redes e internet: instalación, configuración y solución de fallas de conectividad.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Cámaras de seguridad: instalación, canalización, configuración en tablet y dispositivos finales, y soporte al usuario para su uso.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Respaldo y recuperación de información.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Soporte remoto y en sitio.</span>
+              </li>
+            </ul>
+
+            <a class="service-cta" href="https://wa.me/525546355177?text=Hola%20Will%2C%20me%20interesa%20cotizar%20el%20servicio%20de%20Soporte%20t%C3%A9cnico." target="_blank" rel="noopener noreferrer">
+              <span>Cotizar Soporte técnico</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- 2. AUTOMATIZACIÓN -->
+          <article class="service-card reveal reveal-delay-1" id="automatizacion">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="8" height="8" x="3" y="3" rx="2"/>
+                  <path d="M7 11v4a2 2 0 0 0 2 2h4"/>
+                  <rect width="8" height="8" x="13" y="13" rx="2"/>
+                  <path d="M17 13V9a2 2 0 0 0-2-2h-4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="service-num">Servicio 02</div>
+                <h3>Automatización</h3>
+              </div>
+            </div>
+
+            <ul class="service-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Automatización de procesos administrativos y operativos.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Sistemas a la medida para operaciones: checklists, control de nóminas, presupuestos y seguimiento de pendientes.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Integración de herramientas y flujos de trabajo para reducir tareas manuales.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Reportes y tableros de supervisión en tiempo real.</span>
+              </li>
+            </ul>
+
+            <a class="service-cta" href="https://wa.me/525546355177?text=Hola%20Will%2C%20me%20interesa%20cotizar%20un%20proyecto%20de%20Automatizaci%C3%B3n." target="_blank" rel="noopener noreferrer">
+              <span>Cotizar Automatización</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <!-- 3. IMPRESORAS -->
+          <article class="service-card reveal reveal-delay-2" id="impresoras">
+            <div class="service-top">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/>
+                  <rect x="6" y="14" width="12" height="8" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <div class="service-num">Servicio 03</div>
+                <h3>Impresoras</h3>
+              </div>
+            </div>
+
+            <ul class="service-list">
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Instalación y configuración de impresoras en red y locales.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Diagnóstico y reparación de fallas de impresión.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Mantenimiento preventivo y correctivo.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Configuración de escáner y digitalización de documentos.</span>
+              </li>
+              <li>
+                <span class="check-icon" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+                <span>Asesoría para elegir el equipo adecuado según el volumen de impresión.</span>
+              </li>
+            </ul>
+
+            <a class="service-cta" href="https://wa.me/525626184793?text=Hola%20Jorge%2C%20me%20interesa%20cotizar%20el%20servicio%20de%20Impresoras." target="_blank" rel="noopener noreferrer">
+              <span>Cotizar Impresoras</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </article>
+
+        </div>
+
+        <!-- FRASE DE MARCA -->
+        <div class="motto-banner reveal">
+          <div class="motto-pillars">Tecnología. Automatización. Crecimiento.</div>
+          <div class="motto-headline">TU ÉXITO, NUESTRO SOPORTE.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO DIRECTO / EQUIPO -->
+    <section class="contact-section" id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contacto directo</span>
+          <h2>Habla con nuestro equipo</h2>
+          <p>Comunícate directamente según el tipo de soporte o cotización que necesites.</p>
+        </div>
+
+        <div class="team-grid">
+          <!-- WILL B. -->
+          <div class="contact-card reveal">
+            <div class="contact-header">
+              <div class="avatar" aria-hidden="true">WB</div>
+              <div>
+                <div class="contact-name">Will B.</div>
+                <div class="contact-role">Founder &amp; Head of Development · SmartSupport</div>
+              </div>
+            </div>
+
+            <div class="contact-tags">
+              <span class="tag-chip">Soporte técnico</span>
+              <span class="tag-chip">Automatización</span>
+              <span class="tag-chip">Proyectos TI</span>
+            </div>
+
+            <div class="contact-details">
+              <a class="detail-row" href="tel:+525546355177">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span><strong>WhatsApp / Tel:</strong> 55 4635 5177</span>
+              </a>
+
+              <a class="detail-row" href="mailto:wbecerril@smartsupport.com.mx">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>wbecerril@smartsupport.com.mx</span>
+              </a>
+
+              <a class="detail-row" href="https://www.smartsupport.com.mx" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span>www.smartsupport.com.mx</span>
+              </a>
+            </div>
+
+            <div class="contact-buttons">
+              <a class="btn btn-whatsapp" href="https://wa.me/525546355177" target="_blank" rel="noopener noreferrer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                WhatsApp Will B.
+              </a>
+
+              <div class="contact-buttons-row">
+                <a class="btn btn-primary" href="mailto:wbecerril@smartsupport.com.mx?subject=Solicitud%20de%20informaci%C3%B3n%20-%20SmartSupport">
+                  Correo
+                </a>
+                <button class="btn btn-outline-navy" type="button" id="btnSaveContact2">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- JORGE HINOJOSA -->
+          <div class="contact-card reveal reveal-delay-1">
+            <div class="contact-header">
+              <div class="avatar avatar-print" aria-hidden="true">JH</div>
+              <div>
+                <div class="contact-name">Jorge Hinojosa</div>
+                <div class="contact-role">Print Solutions &amp; Sales Agent · SmartSupport</div>
+              </div>
+            </div>
+
+            <div class="contact-tags">
+              <span class="tag-chip">Impresoras</span>
+              <span class="tag-chip">Soporte Print</span>
+              <span class="tag-chip">Cotizaciones</span>
+            </div>
+
+            <div class="contact-details">
+              <a class="detail-row" href="tel:+525626184793">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span><strong>WhatsApp / Tel:</strong> 56 2618 4793</span>
+              </a>
+
+              <a class="detail-row" href="mailto:jhinojosa@smartsupport.com.mx">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>jhinojosa@smartsupport.com.mx</span>
+              </a>
+
+              <a class="detail-row" href="https://www.smartsupport.com.mx" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span>www.smartsupport.com.mx</span>
+              </a>
+            </div>
+
+            <div class="contact-buttons">
+              <a class="btn btn-whatsapp" href="https://wa.me/525626184793?text=Hola%20Jorge%2C%20quisiera%20cotizar%20un%20servicio%20de%20impresoras%20con%20SmartSupport." target="_blank" rel="noopener noreferrer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                WhatsApp Jorge
+              </a>
+
+              <div class="contact-buttons-row">
+                <a class="btn btn-primary" href="mailto:jhinojosa@smartsupport.com.mx?subject=Cotizaci%C3%B3n%20de%20Impresoras%20-%20SmartSupport">
+                  Correo
+                </a>
+                <button class="btn btn-outline-navy" type="button" id="btnSaveJorge">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div><strong>SmartSupport</strong> — Soluciones inteligentes, resultados reales</div>
+      <div class="footer-sub">
+        <a href="https://www.smartsupport.com.mx" target="_blank" rel="noopener noreferrer">www.smartsupport.com.mx</a> · Atención en CDMX y remoto
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FIJA EN CELULAR -->
+  <div class="mobile-bar" role="region" aria-label="Acciones rápidas de contacto">
+    <div class="mobile-bar-inner">
+      <a class="btn btn-whatsapp" href="https://wa.me/525546355177" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-primary" href="mailto:wbecerril@smartsupport.com.mx?subject=Consulta%20SmartSupport">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Correo
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Barra de progreso de scroll superior
+    const progressEl = document.getElementById('scrollProgress');
+    function updateScrollProgress() {
+      if (!progressEl) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressEl.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+
+    // Revelado suave de tarjetas al hacer scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      revealEls.forEach(el => revealObserver.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Toast de confirmación
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Resalta la pill activa según la sección visible
+    const pills = document.querySelectorAll('.quick-nav .pill');
+    const sections = ['soporte-tecnico', 'automatizacion', 'impresoras', 'contacto']
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.1 });
+
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    // Descargar contacto vCard (.vcf) para guardar directo en celular
+    function downloadVCard(person) {
+      const contacts = {
+        will: {
+          filename: 'SmartSupport-Will-B.vcf',
+          lines: [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N:B.;Will;;;',
+            'FN:Will B. - SmartSupport',
+            'ORG:SmartSupport',
+            'TITLE:Founder & Head of Development',
+            'TEL;TYPE=CELL,VOICE:+525546355177',
+            'EMAIL;TYPE=WORK:wbecerril@smartsupport.com.mx',
+            'URL:https://www.smartsupport.com.mx/servicios',
+            'NOTE:Soluciones inteligentes, resultados reales. Soporte técnico, Automatización e Impresoras.',
+            'END:VCARD'
+          ]
+        },
+        jorge: {
+          filename: 'SmartSupport-Jorge-Hinojosa.vcf',
+          lines: [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'N:Hinojosa;Jorge;;;',
+            'FN:Jorge Hinojosa - SmartSupport',
+            'ORG:SmartSupport',
+            'TITLE:Print Solutions & Sales Agent',
+            'TEL;TYPE=CELL,VOICE:+525626184793',
+            'EMAIL;TYPE=WORK:jhinojosa@smartsupport.com.mx',
+            'URL:https://www.smartsupport.com.mx/servicios',
+            'NOTE:SmartSupport — Soluciones de impresión, soporte y cotizaciones.',
+            'END:VCARD'
+          ]
+        }
+      };
+
+      const data = contacts[person] || contacts.will;
+      const blob = new Blob([data.lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = data.filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(person === 'jorge' ? 'Contacto de Jorge Hinojosa descargado' : 'Contacto de Will B. descargado');
+    }
+
+    document.getElementById('btnSaveContact')?.addEventListener('click', () => downloadVCard('will'));
+    document.getElementById('btnSaveContact2')?.addEventListener('click', () => downloadVCard('will'));
+    document.getElementById('btnSaveJorge')?.addEventListener('click', () => downloadVCard('jorge'));
+  </script>
+</body>
+</html>
